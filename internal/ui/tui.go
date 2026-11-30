@@ -492,15 +492,14 @@ func (m *Model) appendLog(msg streamMsg) {
 			continue
 		}
 
-		// Visual timestamp
-		ts := styleDim.Render("[" + timestamp.Format("15:04:05") + "] ")
-
-		var styledLine string
+		lineStyle := styleDim
 		if msg.isErr {
-			styledLine = styleFailure.Render(line)
-		} else {
-			styledLine = styleDim.Render(line) // Normal output
+			lineStyle = styleFailure
 		}
+
+		// Visual timestamp
+		ts := lineStyle.Render("[" + timestamp.Format("15:04:05") + "] ")
+		styledLine := lineStyle.Render(line)
 
 		// Create log entry
 		entry := logLine{
